@@ -1,0 +1,71 @@
+<Window x:Class="PS3PortStudio.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="PS3 Port Studio — PC → PlayStation 3"
+        Height="860" Width="1440" MinHeight="640" MinWidth="1020"
+        WindowStartupLocation="CenterScreen" WindowState="Maximized"
+        Background="{StaticResource Bg}" Foreground="{StaticResource MainText}"
+        FontFamily="Segoe UI" FontSize="13.5">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="248" MinWidth="215" MaxWidth="320"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ════════ Navigation rail ════════ -->
+        <Border Grid.Column="0" Background="{StaticResource Side}" BorderBrush="#24384E" BorderThickness="0,0,1,0">
+            <DockPanel Margin="14,18,14,16">
+                <StackPanel DockPanel.Dock="Top" Margin="4,2,0,22">
+                    <TextBlock Text="PS3 PORT STUDIO" FontSize="19" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
+                    <TextBlock Text="PC  →  PLAYSTATION 3" FontSize="10.5" Foreground="{StaticResource Muted}" Margin="1,4,0,0"/>
+                    <Border Height="1" Background="#24384E" Margin="0,13,0,0"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="4,14,0,0">
+                    <Border Height="1" Background="#24384E" Margin="0,0,0,10"/>
+                    <TextBlock x:Name="SideStatus" Text="Nenhum projeto aberto" FontSize="10.5"
+                               Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                    <TextBlock Text="v0.5.0  •  .NET 8 / WPF" FontSize="10" Foreground="{StaticResource Muted}" Margin="0,4,0,0"/>
+                </StackPanel>
+
+                <ContentControl x:Name="NavigationPanel"/>
+            </DockPanel>
+        </Border>
+
+        <!-- ════════ Content ════════ -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <Grid Grid.Row="0" Margin="26,18,26,2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock x:Name="HeaderTitle" Text="Dashboard" FontSize="25" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="HeaderSubtitle" Text="Pipeline de portabilidade PC → PS3." FontSize="12.5"
+                               Foreground="{StaticResource Muted}" Margin="0,3,0,0"/>
+                </StackPanel>
+                <Border Grid.Column="1" VerticalAlignment="Center" Background="{StaticResource Panel}"
+                        BorderBrush="#24384E" BorderThickness="1" CornerRadius="8" Padding="12,7">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="Projeto: " FontSize="11.5" Foreground="{StaticResource Muted}"/>
+                        <TextBlock x:Name="ActiveProjectLabel" Text="—" FontSize="11.5" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <ContentControl x:Name="PageHost" Grid.Row="1" Margin="26,12,26,0"/>
+
+            <Border Grid.Row="2" Background="{StaticResource Panel}" BorderBrush="#24384E" BorderThickness="0,1,0,0" Padding="20,7">
+                <TextBlock x:Name="StatusText" Text="Pronto." FontSize="11.5" Foreground="{StaticResource Muted}"
+                           TextTrimming="CharacterEllipsis"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

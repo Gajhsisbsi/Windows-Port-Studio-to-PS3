@@ -1,4 +1,4 @@
-# PS3 Windows Port Studio
+# Windows Port Studio to PS3
 
 **A development environment for bringing PC games and applications to the PlayStation 3.**
 
